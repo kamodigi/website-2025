@@ -9,7 +9,7 @@ ARG PBCMS_VERSION=0.2.0
 
 FROM ghcr.io/kamodigi/pocketbase-cms:${PBCMS_VERSION} AS pbcms
 
-FROM alpine:3.24 AS downloader
+FROM alpine:3.25 AS downloader
 
 # PocketBase の配布元は v0.41.0 から https://ganigeorgiev.com/pocketbase/pocketbase に移った。
 # 取得と checksum の検証は download-pocketbase.sh で行う。版を上げるときは変更履歴で互換性が壊れる変更と
@@ -33,7 +33,7 @@ RUN curl -fsSL --retry 3 -o /tmp/pbcms.zip \
 	&& mkdir -p /pb/pb_hooks \
 	&& cp -R /tmp/pbcms/pb_hooks/. /pb/pb_hooks/
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates su-exec tzdata wget \
 	&& addgroup -S pb && adduser -S pb -G pb
